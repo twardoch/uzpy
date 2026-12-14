@@ -24,8 +24,8 @@ graph TB
 All extensions follow the same pattern:
 
 1. **Implement base interface** (e.g., `BaseAnalyzer`)
-2. **Register with configuration system** (optional)
-3. **Use through standard APIs** (pipeline, CLI, etc.)
+1. **Register with configuration system** (optional)
+1. **Use through standard APIs** (pipeline, CLI, etc.)
 
 ## Custom Analyzers
 
@@ -1011,29 +1011,29 @@ load_all_plugins()
 ### Performance Considerations
 
 1. **Caching**: Implement caching for expensive operations
-2. **Lazy Loading**: Load heavy dependencies only when needed
-3. **Memory Management**: Clean up resources properly
-4. **Timeouts**: Implement timeouts for external tool calls
+1. **Lazy Loading**: Load heavy dependencies only when needed
+1. **Memory Management**: Clean up resources properly
+1. **Timeouts**: Implement timeouts for external tool calls
 
 ### Error Handling
 
 1. **Graceful Degradation**: Continue processing other constructs on errors
-2. **Detailed Logging**: Provide clear error messages and context
-3. **Fallback Strategies**: Have backup approaches when primary analysis fails
+1. **Detailed Logging**: Provide clear error messages and context
+1. **Fallback Strategies**: Have backup approaches when primary analysis fails
 
 ### Compatibility
 
 1. **Version Compatibility**: Test with multiple uzpy versions
-2. **API Stability**: Use stable APIs when possible
-3. **Dependency Management**: Minimize external dependencies
-4. **Documentation**: Provide clear usage examples and API docs
+1. **API Stability**: Use stable APIs when possible
+1. **Dependency Management**: Minimize external dependencies
+1. **Documentation**: Provide clear usage examples and API docs
 
 ## Next Steps
 
 With extension capabilities in place:
 
 1. **[Optimize performance](08-performance-optimization.md)** for your custom components
-2. **[Troubleshoot issues](09-troubleshooting.md)** in your extensions
-3. **Share your extensions** with the uzpy community
+1. **[Troubleshoot issues](09-troubleshooting.md)** in your extensions
+1. **Share your extensions** with the uzpy community
 
 The next chapter covers performance optimization techniques for uzpy and custom components.

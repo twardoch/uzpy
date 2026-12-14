@@ -14,13 +14,13 @@ uzpy [COMMAND] [OPTIONS]
 
 These options work with all commands:
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `--config`, `-c` | Path to configuration file | `.uzpy.env` |
-| `--verbose`, `-v` | Enable verbose DEBUG logging | `false` |
-| `--log-level` | Set logging level | `INFO` |
-| `--help` | Show help message | - |
-| `--version` | Show version information | - |
+| Option            | Description                  | Default     |
+| ----------------- | ---------------------------- | ----------- |
+| `--config`, `-c`  | Path to configuration file   | `.uzpy.env` |
+| `--verbose`, `-v` | Enable verbose DEBUG logging | `false`     |
+| `--log-level`     | Set logging level            | `INFO`      |
+| `--help`          | Show help message            | -           |
+| `--version`       | Show version information     | -           |
 
 ## Commands
 
@@ -34,50 +34,55 @@ uzpy run [OPTIONS]
 
 #### Core Options
 
-| Option | Short | Description | Required |
-|--------|-------|-------------|----------|
-| `--edit` | `-e` | Path to files/directories to modify | ✓ |
-| `--ref` | `-r` | Path(s) to search for usages | ✓ |
-| `--dry-run` | | Preview changes without modifying files | |
-| `--safe` | | Prevent syntax corruption | |
+| Option      | Short | Description                             | Required |
+| ----------- | ----- | --------------------------------------- | -------- |
+| `--edit`    | `-e`  | Path to files/directories to modify     | ✓        |
+| `--ref`     | `-r`  | Path(s) to search for usages            | ✓        |
+| `--dry-run` |       | Preview changes without modifying files |          |
+| `--safe`    |       | Prevent syntax corruption               |          |
 
 #### Examples
 
 **Basic usage:**
+
 ```bash
 # Update src/ directory, search entire project
 uzpy run --edit src/ --ref .
 ```
 
 **Safe mode (recommended):**
+
 ```bash
 uzpy run --edit src/ --ref . --safe
 ```
 
 **Preview changes:**
+
 ```bash
 uzpy run --edit src/ --ref . --dry-run
 ```
 
 **Single file:**
+
 ```bash
 uzpy run --edit src/utils.py --ref .
 ```
 
 **Multiple reference paths:**
+
 ```bash
 uzpy run --edit src/core/ --ref src/ --ref tests/
 ```
 
 #### Advanced Options
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `--exclude` | Additional exclude patterns | |
-| `--analyzer` | Choose analyzer type | `modern_hybrid` |
-| `--no-cache` | Disable caching | |
-| `--parallel` | Enable parallel processing | |
-| `--timeout` | Analysis timeout per construct (seconds) | `30` |
+| Option       | Description                              | Default         |
+| ------------ | ---------------------------------------- | --------------- |
+| `--exclude`  | Additional exclude patterns              |                 |
+| `--analyzer` | Choose analyzer type                     | `modern_hybrid` |
+| `--no-cache` | Disable caching                          |                 |
+| `--parallel` | Enable parallel processing               |                 |
+| `--timeout`  | Analysis timeout per construct (seconds) | `30`            |
 
 **Advanced examples:**
 
@@ -105,10 +110,10 @@ uzpy clean [OPTIONS]
 
 #### Options
 
-| Option | Short | Description | Required |
-|--------|-------|-------------|----------|
-| `--edit` | `-e` | Path to files/directories to clean | ✓ |
-| `--dry-run` | | Preview changes without modifying files | |
+| Option      | Short | Description                             | Required |
+| ----------- | ----- | --------------------------------------- | -------- |
+| `--edit`    | `-e`  | Path to files/directories to clean      | ✓        |
+| `--dry-run` |       | Preview changes without modifying files |          |
 
 #### Examples
 
@@ -134,16 +139,19 @@ uzpy cache [SUBCOMMAND]
 #### Subcommands
 
 **Clear cache:**
+
 ```bash
 uzpy cache clear
 ```
 
 **Show cache statistics:**
+
 ```bash
 uzpy cache stats
 ```
 
 Example output:
+
 ```
 Cache Statistics:
 - Parser cache: 1,234 entries (45.2 MB)
@@ -162,10 +170,10 @@ uzpy watch [OPTIONS]
 
 #### Options
 
-| Option | Short | Description |
-|--------|-------|-------------|
-| `--path` | `-p` | Directory to watch (overrides config) |
-| `--debounce` | | Debounce delay in seconds | `2.0` |
+| Option       | Short | Description                           |
+| ------------ | ----- | ------------------------------------- |
+| `--path`     | `-p`  | Directory to watch (overrides config) |
+| `--debounce` |       | Debounce delay in seconds             |
 
 #### Examples
 
@@ -212,8 +220,9 @@ Different analysis engines for different needs:
 ### `modern_hybrid` (Default)
 
 Multi-tiered approach using modern tools:
+
 - **ruff** for basic checks
-- **ast-grep** for structural matching  
+- **ast-grep** for structural matching
 - **pyright** for type-aware analysis
 
 ```bash
@@ -221,17 +230,20 @@ uzpy run --edit src/ --ref . --analyzer modern_hybrid
 ```
 
 **Pros:**
+
 - Most accurate for modern Python
 - Fast with good caching
 - Type-aware
 
 **Cons:**
+
 - More dependencies
 - Slower on first run
 
 ### `hybrid`
 
 Traditional hybrid approach:
+
 - **jedi** for fast symbol resolution
 - **rope** for static analysis
 
@@ -240,11 +252,13 @@ uzpy run --edit src/ --ref . --analyzer hybrid
 ```
 
 **Pros:**
+
 - Reliable
 - Good speed/accuracy balance
 - Fewer dependencies
 
 **Cons:**
+
 - Less accurate with complex types
 - May miss modern Python patterns
 
@@ -257,11 +271,13 @@ uzpy run --edit src/ --ref . --analyzer jedi
 ```
 
 **Pros:**
+
 - Very fast
 - Minimal dependencies
 - Good for large codebases
 
 **Cons:**
+
 - May miss complex references
 - Less accurate than hybrids
 
@@ -274,11 +290,13 @@ uzpy run --edit src/ --ref . --analyzer rope
 ```
 
 **Pros:**
+
 - Thorough
 - Handles complex refactoring
 - Precise
 
 **Cons:**
+
 - Slower
 - Higher memory usage
 
@@ -291,11 +309,13 @@ uzpy run --edit src/ --ref . --analyzer pyright
 ```
 
 **Pros:**
+
 - Excellent type awareness
 - Modern Python support
 - Cross-file analysis
 
 **Cons:**
+
 - Requires Node.js
 - Slower on large codebases
 
@@ -303,17 +323,17 @@ uzpy run --edit src/ --ref . --analyzer pyright
 
 All CLI options can be set via environment variables:
 
-| Environment Variable | CLI Option | Example |
-|---------------------|------------|---------|
-| `UZPY_EDIT_PATH` | `--edit` | `src/` |
-| `UZPY_REF_PATH` | `--ref` | `.` |
-| `UZPY_EXCLUDE_PATTERNS` | `--exclude` | `**/*.pyc,build/` |
-| `UZPY_ANALYZER_TYPE` | `--analyzer` | `modern_hybrid` |
-| `UZPY_USE_CACHE` | `--no-cache` | `true`/`false` |
-| `UZPY_SAFE_MODE` | `--safe` | `true`/`false` |
-| `UZPY_VERBOSE` | `--verbose` | `true`/`false` |
-| `UZPY_LOG_LEVEL` | `--log-level` | `DEBUG` |
-| `UZPY_TIMEOUT` | `--timeout` | `60` |
+| Environment Variable    | CLI Option    | Example           |
+| ----------------------- | ------------- | ----------------- |
+| `UZPY_EDIT_PATH`        | `--edit`      | `src/`            |
+| `UZPY_REF_PATH`         | `--ref`       | `.`               |
+| `UZPY_EXCLUDE_PATTERNS` | `--exclude`   | `**/*.pyc,build/` |
+| `UZPY_ANALYZER_TYPE`    | `--analyzer`  | `modern_hybrid`   |
+| `UZPY_USE_CACHE`        | `--no-cache`  | `true`/`false`    |
+| `UZPY_SAFE_MODE`        | `--safe`      | `true`/`false`    |
+| `UZPY_VERBOSE`          | `--verbose`   | `true`/`false`    |
+| `UZPY_LOG_LEVEL`        | `--log-level` | `DEBUG`           |
+| `UZPY_TIMEOUT`          | `--timeout`   | `60`              |
 
 Set environment variables:
 
@@ -331,13 +351,13 @@ uzpy run
 
 ### Log Levels
 
-| Level | Description | Example Use |
-|-------|-------------|-------------|
-| `DEBUG` | Detailed debugging information | Development/troubleshooting |
-| `INFO` | General progress information | Normal operation |
-| `WARNING` | Potential issues | Production monitoring |
-| `ERROR` | Failures | Error tracking |
-| `CRITICAL` | System failures | Stopped execution |
+| Level      | Description                    | Example Use                 |
+| ---------- | ------------------------------ | --------------------------- |
+| `DEBUG`    | Detailed debugging information | Development/troubleshooting |
+| `INFO`     | General progress information   | Normal operation            |
+| `WARNING`  | Potential issues               | Production monitoring       |
+| `ERROR`    | Failures                       | Error tracking              |
+| `CRITICAL` | System failures                | Stopped execution           |
 
 ### Verbose Output
 
@@ -348,6 +368,7 @@ uzpy run --edit src/ --ref . --verbose
 ```
 
 Example verbose output:
+
 ```
 DEBUG: Loading configuration from .uzpy.env
 DEBUG: Edit paths: ['src/']
@@ -381,6 +402,7 @@ uzpy run --edit src/ --ref . --dry-run
 ```
 
 Example dry run output:
+
 ```
 INFO: DRY RUN MODE - No files will be modified
 INFO: Would update src/core.py:
@@ -404,35 +426,39 @@ INFO: DRY RUN: Would modify 1 file
 ### Common Errors
 
 **File not found:**
+
 ```
 ERROR: Path 'nonexistent.py' not found
 ```
 
 **Permission denied:**
+
 ```
 ERROR: Permission denied writing to 'src/core.py'
 ```
 
 **Syntax error:**
+
 ```
 ERROR: Failed to parse 'src/broken.py': invalid syntax at line 15
 ```
 
 **Analysis timeout:**
+
 ```
 WARNING: Analysis of 'complex_function' timed out after 30 seconds
 ```
 
 ### Exit Codes
 
-| Code | Meaning |
-|------|---------|
-| `0` | Success |
-| `1` | General error |
-| `2` | File not found |
-| `3` | Permission error |
-| `4` | Syntax error |
-| `5` | Analysis error |
+| Code | Meaning          |
+| ---- | ---------------- |
+| `0`  | Success          |
+| `1`  | General error    |
+| `2`  | File not found   |
+| `3`  | Permission error |
+| `4`  | Syntax error     |
+| `5`  | Analysis error   |
 
 ## Performance Tips
 
@@ -514,7 +540,7 @@ echo "Done."
 Now that you understand the CLI:
 
 1. **[Configure uzpy](04-configuration.md)** for your project
-2. **[Learn the architecture](05-architecture-overview.md)** 
-3. **[Use the API](06-api-reference.md)** for programmatic access
+1. **[Learn the architecture](05-architecture-overview.md)**
+1. **[Use the API](06-api-reference.md)** for programmatic access
 
 The next chapter covers configuration options.

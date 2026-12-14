@@ -20,9 +20,9 @@ In large Python projects, it's often difficult to:
 uzpy automates the discovery and documentation of code usage patterns:
 
 1. **Discovers constructs**: Finds all functions, classes, methods, and modules in your codebase
-2. **Analyzes usage**: Determines where each construct is referenced or imported
-3. **Updates documentation**: Adds "Used in:" sections to docstrings
-4. **Maintains freshness**: Keeps cross-references current as your code evolves
+1. **Analyzes usage**: Determines where each construct is referenced or imported
+1. **Updates documentation**: Adds "Used in:" sections to docstrings
+1. **Maintains freshness**: Keeps cross-references current as your code evolves
 
 ## Basic Workflow
 
@@ -181,8 +181,8 @@ class DataProcessor:
 ### Step 3: Verify and Commit
 
 1. Review changes for accuracy
-2. Run tests to ensure nothing broke
-3. Commit updated docstrings
+1. Run tests to ensure nothing broke
+1. Commit updated docstrings
 
 ## Understanding the Output
 
@@ -205,14 +205,14 @@ INFO: Analysis complete. Modified 2 files.
 Now that you understand the basics:
 
 1. **[Install uzpy](02-installation.md)** if you haven't already
-2. **[Learn the CLI options](03-command-line-usage.md)** for more advanced usage
-3. **[Configure uzpy](04-configuration.md)** for your specific needs
-4. **[Explore the architecture](05-architecture-overview.md)** to understand how it works
+1. **[Learn the CLI options](03-command-line-usage.md)** for more advanced usage
+1. **[Configure uzpy](04-configuration.md)** for your specific needs
+1. **[Explore the architecture](05-architecture-overview.md)** to understand how it works
 
 ## Tips for Success
 
 - **Start small**: Begin with a single directory or file
-- **Use `--dry-run`** to preview changes before applying them  
+- **Use `--dry-run`** to preview changes before applying them
 - **Enable `--safe` mode** for production codebases
 - **Configure exclusions** to skip irrelevant files
 - **Use caching** for faster re-analysis of large projects

@@ -15,57 +15,57 @@ It writes this list, prefixed with `Used in:`, into the construct's docstring—
 
 ## AST Parsing and Docstring Extraction Libraries
 
-* **Python `ast` module (built-in)** – Parses Python source into an Abstract Syntax Tree. Provides access to nodes for functions, classes, etc. Python 3.9+ supports `ast.unparse` to convert AST back to source code, enabling modifications (though formatting may be lost). Useful for locating definitions and their docstring nodes (first `ast.Expr` in function/class body). Does not retain comments or exact formatting.
+- **Python `ast` module (built-in)** – Parses Python source into an Abstract Syntax Tree. Provides access to nodes for functions, classes, etc. Python 3.9+ supports `ast.unparse` to convert AST back to source code, enabling modifications (though formatting may be lost). Useful for locating definitions and their docstring nodes (first `ast.Expr` in function/class body). Does not retain comments or exact formatting.
 
-* **Parsers for All Python Versions** – Tools like **`typed_ast`** (now part of `ast` for Python 3.8+) and **`gast`** offer version-agnostic AST parsing. `gast` is used with libraries like Beniget to create unified ASTs across Python versions. **Parso**, the parser behind Jedi, handles multiple Python versions and incomplete code. These extract code structure without execution, essential for static analysis.
+- **Parsers for All Python Versions** – Tools like **`typed_ast`** (now part of `ast` for Python 3.8+) and **`gast`** offer version-agnostic AST parsing. `gast` is used with libraries like Beniget to create unified ASTs across Python versions. **Parso**, the parser behind Jedi, handles multiple Python versions and incomplete code. These extract code structure without execution, essential for static analysis.
 
-* **Griffe** – Extracts structure and signatures of entire Python codebases. Traverses AST to build models of modules, classes, functions, and docstrings. Can collect all definitions (with docstrings) in a project, aligning with "--edit" codebase parsing. Intended for documentation and API analysis.
+- **Griffe** – Extracts structure and signatures of entire Python codebases. Traverses AST to build models of modules, classes, functions, and docstrings. Can collect all definitions (with docstrings) in a project, aligning with "--edit" codebase parsing. Intended for documentation and API analysis.
 
 ## Static Analysis Tools for Finding Symbol Usages
 
-* **Rope** – Python refactoring library with features for finding name occurrences across codebases. `rope.contrib.findit.find_occurrences()` finds all references to functions, methods, or variables. Builds internal module index and abstracts AST into object model for accurate cross-module searches. Can apply changes while preserving format through minimal diffs.
+- **Rope** – Python refactoring library with features for finding name occurrences across codebases. `rope.contrib.findit.find_occurrences()` finds all references to functions, methods, or variables. Builds internal module index and abstracts AST into object model for accurate cross-module searches. Can apply changes while preserving format through minimal diffs.
 
-* **Jedi** – Static analysis and auto-completion library used in editors. Has `Script.get_references()` to return usage locations of names. Resolves imports, handles scopes, and infers types to identify where functions or classes are used. Focuses on "goto definition" and "find references".
+- **Jedi** – Static analysis and auto-completion library used in editors. Has `Script.get_references()` to return usage locations of names. Resolves imports, handles scopes, and infers types to identify where functions or classes are used. Focuses on "goto definition" and "find references".
 
-* **astroid (Pylint’s AST)** – AST framework powering Pylint, with name resolution and inference support. While no single "find references" call, provides scoped name lookup and inference to track symbol usage. Handles Python’s dynamic features statically.
+- **astroid (Pylint’s AST)** – AST framework powering Pylint, with name resolution and inference support. While no single "find references" call, provides scoped name lookup and inference to track symbol usage. Handles Python’s dynamic features statically.
 
-* **Beniget (Def-Use Chains)** – Produces definition-use chains from AST. Maps definitions to uses within modules. Works across Python 3 versions via gast. Directly computes use-def relationships—relevant for generating "Used in: [files]" lists.
+- **Beniget (Def-Use Chains)** – Produces definition-use chains from AST. Maps definitions to uses within modules. Works across Python 3 versions via gast. Directly computes use-def relationships—relevant for generating "Used in: [files]" lists.
 
-* **Call Graph Generators** – Tools like *Pyan* and *PyCG* identify function calls across modules. Pyan builds directed graphs of object usage (superficial but usable). PyCG offers higher precision and handles dynamic features. Algorithms can detect usages for `whereused`.
+- **Call Graph Generators** – Tools like *Pyan* and *PyCG* identify function calls across modules. Pyan builds directed graphs of object usage (superficial but usable). PyCG offers higher precision and handles dynamic features. Algorithms can detect usages for `whereused`.
 
-* **Vulture** – Finds unused code by detecting defined but unreferenced symbols. Internally tracks all definitions and usages. Fast static scanning with heuristics. May not resolve ambiguous references (e.g., same name, different functions).
+- **Vulture** – Finds unused code by detecting defined but unreferenced symbols. Internally tracks all definitions and usages. Fast static scanning with heuristics. May not resolve ambiguous references (e.g., same name, different functions).
 
 ## Code Indexing and Search Libraries
 
-* **Whoosh (Full-Text Indexing)** – Pure-Python full-text indexing. Indexes source files for efficient symbol search. Supports fielded search: "identifier X in file Y". Narrows candidate files; filters with AST for accuracy. Improves performance over raw file scanning.
+- **Whoosh (Full-Text Indexing)** – Pure-Python full-text indexing. Indexes source files for efficient symbol search. Supports fielded search: "identifier X in file Y". Narrows candidate files; filters with AST for accuracy. Improves performance over raw file scanning.
 
-* **ctags/Etags** – Universal Ctags generates tag files listing definitions. Combined with text search, finds usages. Python-specific bindings (e.g., python-ctags) allow querying. Quick way to map definitions to files.
+- **ctags/Etags** – Universal Ctags generates tag files listing definitions. Combined with text search, finds usages. Python-specific bindings (e.g., python-ctags) allow querying. Quick way to map definitions to files.
 
-* **Language Server Protocol (LSP) Implementations** – Python LSP servers (e.g., Pyright, pylance, python-lsp-server) maintain symbol indexes for "Find All References". Parse all files on load, build symbol tables mapping definitions to usage locations. Jedi-based LSPs index modules for fast cross-file reference lookups.
+- **Language Server Protocol (LSP) Implementations** – Python LSP servers (e.g., Pyright, pylance, python-lsp-server) maintain symbol indexes for "Find All References". Parse all files on load, build symbol tables mapping definitions to usage locations. Jedi-based LSPs index modules for fast cross-file reference lookups.
 
-* **Grepping and Code Search Tools** – Use grep, Ack, ripgrep, or Python regex to scan for symbol names. Quick and simple, but can produce false positives (matches in comments, name collisions). Best combined with parsing steps. Indexed search (e.g., Whoosh) optimizes this approach.
+- **Grepping and Code Search Tools** – Use grep, Ack, ripgrep, or Python regex to scan for symbol names. Quick and simple, but can produce false positives (matches in comments, name collisions). Best combined with parsing steps. Indexed search (e.g., Whoosh) optimizes this approach.
 
 ## Code Rewriting and Docstring Modification Tools
 
-* **LibCST (Concrete Syntax Tree)** – Parses source into concrete syntax trees preserving formatting and comments. Ideal for safe modifications. Locates function/class nodes, modifies docstring nodes (`SimpleStatementLine` containing `SimpleString`). Re-exports code with minimal style disruption. Includes codemod framework for bulk transformations.
+- **LibCST (Concrete Syntax Tree)** – Parses source into concrete syntax trees preserving formatting and comments. Ideal for safe modifications. Locates function/class nodes, modifies docstring nodes (`SimpleStatementLine` containing `SimpleString`). Re-exports code with minimal style disruption. Includes codemod framework for bulk transformations.
 
-* **RedBaron (Full Syntax Tree)** – Built on Baron parser. Represents code as Full Syntax Tree, preserving whitespace and comments. Convenient navigation and modification (e.g., `node.value` for docstrings). Designed for source modifications with formatting retained. Combine with static analysis tools to apply changes.
+- **RedBaron (Full Syntax Tree)** – Built on Baron parser. Represents code as Full Syntax Tree, preserving whitespace and comments. Convenient navigation and modification (e.g., `node.value` for docstrings). Designed for source modifications with formatting retained. Combine with static analysis tools to apply changes.
 
-* **Bowler (Refactoring Toolkit)** – Facebook’s refactoring framework, moving from `lib2to3`/Fissix to LibCST. Fluent API to select and modify code patterns. Can insert text into docstrings with custom rules. Designed for large-scale changes with validity checks. Includes interactive diff tools.
+- **Bowler (Refactoring Toolkit)** – Facebook’s refactoring framework, moving from `lib2to3`/Fissix to LibCST. Fluent API to select and modify code patterns. Can insert text into docstrings with custom rules. Designed for large-scale changes with validity checks. Includes interactive diff tools.
 
-* **AST-to-Code Tools** – Use `ast` with `astor` or `ast.unparse` to regenerate code. Parse `--edit` file, modify AST docstring nodes, unparse to code. Produces correct Python but may alter original formatting (indentation, quotes). Straightforward if style consistency isn't critical.
+- **AST-to-Code Tools** – Use `ast` with `astor` or `ast.unparse` to regenerate code. Parse `--edit` file, modify AST docstring nodes, unparse to code. Produces correct Python but may alter original formatting (indentation, quotes). Straightforward if style consistency isn't critical.
 
-* **Rope (for rewriting)** – Also applies code changes as part of refactorings. Handles file writing, import organization, and formatting preservation. Can insert text into docstrings. Overkill for simple appends, but proven for cross-file changes.
+- **Rope (for rewriting)** – Also applies code changes as part of refactorings. Handles file writing, import organization, and formatting preservation. Can insert text into docstrings. Overkill for simple appends, but proven for cross-file changes.
 
 ## Related Projects and References
 
-* **IDEs and LSPs** – PyCharm, VS Code have "Find Usages" features. Use static analysis and indexing. Inform `whereused` design (e.g., pre-indexing symbols).
+- **IDEs and LSPs** – PyCharm, VS Code have "Find Usages" features. Use static analysis and indexing. Inform `whereused` design (e.g., pre-indexing symbols).
 
-* **Documentation Tools** – Sphinx autodoc/autoapi, pydoctor parse code to generate docs. Illustrate robust code structure parsing. AutoAPI and pydoctor show handling of multiple files/packages.
+- **Documentation Tools** – Sphinx autodoc/autoapi, pydoctor parse code to generate docs. Illustrate robust code structure parsing. AutoAPI and pydoctor show handling of multiple files/packages.
 
-* **Code Search Engines** – Sourcegraph, OpenGrok enable searching across large codebases. Use language-specific analyzers. Emphasize scalability. For large projects, indexing (e.g., Whoosh, SQLite FTS) improves speed.
+- **Code Search Engines** – Sourcegraph, OpenGrok enable searching across large codebases. Use language-specific analyzers. Emphasize scalability. For large projects, indexing (e.g., Whoosh, SQLite FTS) improves speed.
 
-* **Testing on Large Codebases** – Validate tools on sizeable codebases. LibCST trades speed for accuracy. Hybrid: text search for candidates, AST parse for verification. Balance accuracy and performance.
+- **Testing on Large Codebases** – Validate tools on sizeable codebases. LibCST trades speed for accuracy. Hybrid: text search for candidates, AST parse for verification. Balance accuracy and performance.
 
 Each tool offers strengths for `whereused`. Combine AST parsing (definitions, docstring edits), static analysis (usage tracking), and code rewriting (safe modifications) for a robust utility.
 
@@ -92,12 +92,14 @@ Ideal for tools needing continuous reference tracking across large, evolving cod
 Combine Rope (accuracy) with Jedi (performance):
 
 **Rope** handles:
+
 - Cross-file reference finding with `find_occurrences()`
 - Complex import systems
 - Inheritance hierarchies
 - Confidence scoring
 
 **Jedi** adds:
+
 - Fast symbol resolution
 - Caching
 - Project-wide search
@@ -163,18 +165,18 @@ class ReferenceIndex:
 Perfect static analysis is impossible, but practical accuracy is achievable:
 
 1. **Conservative analysis** – Report potential usages rather than miss them
-2. **Confidence scoring** – Mark uncertain references (e.g., getattr) with lower confidence
-3. **Import resolution** – Use Rope’s algorithms for relative/star/dynamic imports
-4. **Scope tracking** – Combine AST with symtable for accurate scope resolution
+1. **Confidence scoring** – Mark uncertain references (e.g., getattr) with lower confidence
+1. **Import resolution** – Use Rope’s algorithms for relative/star/dynamic imports
+1. **Scope tracking** – Combine AST with symtable for accurate scope resolution
 
 ### Performance Optimization Strategy
 
 For large codebases:
 
 1. **Incremental analysis** using Tree-sitter
-2. **Parallel file processing** with multiprocessing.Pool
-3. **Smart caching** of parsed ASTs with timestamp invalidation
-4. **Memory-efficient streaming** for large files
+1. **Parallel file processing** with multiprocessing.Pool
+1. **Smart caching** of parsed ASTs with timestamp invalidation
+1. **Memory-efficient streaming** for large files
 
 ```python
 class IncrementalAnalyzer:
@@ -193,6 +195,7 @@ class IncrementalAnalyzer:
 Combine multiple approaches:
 
 1. **Primary resolution** through Tree-sitter queries:
+
 ```python
 function_call_query = language.query("""
 (call
@@ -205,13 +208,14 @@ function_call_query = language.query("""
 ```
 
 2. **Fallback to Rope** for inheritance or dynamic dispatch
-3. **Jedi integration** for real-time updates
+1. **Jedi integration** for real-time updates
 
 ## Specialized Libraries for Specific Requirements
 
 ### File System Traversal
 
 Use **pathlib** with **gitignore_parser**:
+
 ```python
 from pathlib import Path
 import fnmatch
@@ -225,12 +229,14 @@ def find_python_files(root, patterns=['.git', '__pycache__', '*.pyc']):
 ### Dependency Graph Visualization
 
 Integrate **igraph** (analysis) and **GraphViz** (visualization):
+
 - igraph handles large graphs efficiently
 - GraphViz provides readable layouts
 
 ### Error Handling and Robustness
 
 Graceful degradation:
+
 ```python
 def safe_analyze(file_path):
     try:
@@ -257,17 +263,17 @@ Empirical data from similar tools:
 Consider:
 
 1. **Watch mode** using `watchdog` for real-time updates
-2. **LSP support** for IDE integration
-3. **CI/CD hooks** for automated updates
-4. **Configuration files** (`.whereused.toml`) for project settings
+1. **LSP support** for IDE integration
+1. **CI/CD hooks** for automated updates
+1. **Configuration files** (`.whereused.toml`) for project settings
 
 ## Conclusion and Implementation Roadmap
 
 `whereused` can achieve production-quality results by combining:
 
 1. **Tree-sitter** for fast, error-tolerant parsing
-2. **Rope + Jedi** for accurate cross-file reference tracking  
-3. **LibCST** for safe code modification
-4. **Proven architectural patterns** from Pydeps and Snakefood
+1. **Rope + Jedi** for accurate cross-file reference tracking
+1. **LibCST** for safe code modification
+1. **Proven architectural patterns** from Pydeps and Snakefood
 
 Start with MVP tracking functions and classes. Add methods, variables, and complex constructs incrementally. Modular architecture maintains performance and accuracy throughout development.

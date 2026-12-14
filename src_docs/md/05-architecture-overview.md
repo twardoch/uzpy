@@ -24,11 +24,11 @@ graph LR
 ### Core Components
 
 1. **Discovery** (`uzpy.discovery`): Finds Python files to analyze
-2. **Parsing** (`uzpy.parser`): Extracts code constructs from Python files
-3. **Analysis** (`uzpy.analyzer`): Finds where constructs are used
-4. **Modification** (`uzpy.modifier`): Updates docstrings with usage information
-5. **Caching** (`uzpy.cache`): Speeds up repeated analysis
-6. **Configuration** (`uzpy.settings`): Manages settings and options
+1. **Parsing** (`uzpy.parser`): Extracts code constructs from Python files
+1. **Analysis** (`uzpy.analyzer`): Finds where constructs are used
+1. **Modification** (`uzpy.modifier`): Updates docstrings with usage information
+1. **Caching** (`uzpy.cache`): Speeds up repeated analysis
+1. **Configuration** (`uzpy.settings`): Manages settings and options
 
 ## Data Flow
 
@@ -50,10 +50,10 @@ class FileDiscovery:
 **Discovery process:**
 
 1. **Path expansion**: Convert input paths to absolute paths
-2. **Recursive scanning**: Walk directory trees to find files
-3. **Python file detection**: Identify `.py` files and files with Python shebangs
-4. **Pattern filtering**: Apply inclusion and exclusion patterns
-5. **Deduplication**: Remove duplicate files from multiple paths
+1. **Recursive scanning**: Walk directory trees to find files
+1. **Python file detection**: Identify `.py` files and files with Python shebangs
+1. **Pattern filtering**: Apply inclusion and exclusion patterns
+1. **Deduplication**: Remove duplicate files from multiple paths
 
 ### 2. Parsing Phase
 
@@ -125,10 +125,10 @@ class LibCSTModifier:
 **Modification process:**
 
 1. **Safe parsing**: Use LibCST to preserve all formatting
-2. **Docstring extraction**: Find existing docstring or create new one
-3. **Section management**: Add or update "Used in:" sections
-4. **Reference formatting**: Format file paths and line numbers
-5. **Safe writing**: Validate syntax before writing changes
+1. **Docstring extraction**: Find existing docstring or create new one
+1. **Section management**: Add or update "Used in:" sections
+1. **Reference formatting**: Format file paths and line numbers
+1. **Safe writing**: Validate syntax before writing changes
 
 ## Component Details
 
@@ -228,6 +228,7 @@ class ModernHybridAnalyzer:
 ```
 
 **Advantages:**
+
 - High accuracy for modern Python codebases
 - Good performance through tiered analysis
 - Type-aware reference finding
@@ -251,6 +252,7 @@ class HybridAnalyzer:
 ```
 
 **Advantages:**
+
 - Well-tested and reliable
 - Good balance of speed and accuracy
 - Fewer external dependencies
@@ -368,9 +370,9 @@ def function():
 **Safe modification process:**
 
 1. **Syntax validation**: Parse with LibCST before and after changes
-2. **Backup creation**: Optional backup of original files
-3. **Atomic updates**: Write to temporary file, then rename
-4. **Error recovery**: Restore original on any failure
+1. **Backup creation**: Optional backup of original files
+1. **Atomic updates**: Write to temporary file, then rename
+1. **Error recovery**: Restore original on any failure
 
 ### Caching System
 
@@ -379,8 +381,8 @@ def function():
 **Cache layers:**
 
 1. **Parser cache**: Stores parsed construct lists per file
-2. **Analyzer cache**: Stores reference lists per construct
-3. **File metadata cache**: Stores file modification times and hashes
+1. **Analyzer cache**: Stores reference lists per construct
+1. **File metadata cache**: Stores file modification times and hashes
 
 **Cache invalidation:**
 
@@ -406,7 +408,7 @@ cache_key = f"{construct.full_name}:{construct.file_path}:{search_paths_hash}"
 Each component has a clear, single responsibility:
 
 - **Parsers** only extract constructs
-- **Analyzers** only find references  
+- **Analyzers** only find references
 - **Modifiers** only update docstrings
 - **Discovery** only finds files
 
@@ -415,16 +417,19 @@ This allows for easy testing, replacement, and extension of individual component
 ### 2. Performance
 
 **Caching strategy:**
+
 - Cache expensive operations (parsing, analysis)
 - Intelligent cache invalidation
 - Configurable cache limits
 
 **Parallel processing:**
+
 - Analyze multiple constructs concurrently
 - Process files in parallel where safe
 - Configurable worker pool sizes
 
 **Memory efficiency:**
+
 - Stream large files instead of loading entirely
 - Lazy loading of analyzer backends
 - Configurable memory limits
@@ -432,11 +437,13 @@ This allows for easy testing, replacement, and extension of individual component
 ### 3. Safety
 
 **Code preservation:**
+
 - Use LibCST for lossless code transformations
 - Validate syntax before and after modifications
 - Optional backup creation
 
 **Error handling:**
+
 - Graceful degradation when analyzers fail
 - Continue processing other files on errors
 - Detailed error reporting and logging
@@ -444,11 +451,13 @@ This allows for easy testing, replacement, and extension of individual component
 ### 4. Extensibility
 
 **Plugin architecture:**
+
 - Well-defined interfaces for analyzers and modifiers
 - Easy to add new analyzer backends
 - Configurable analyzer selection and fallbacks
 
 **Configuration system:**
+
 - Extensive configuration options
 - Environment variable support
 - Profile-based configurations
@@ -477,28 +486,30 @@ For a medium-sized project (1000 files, 100k LOC):
 **For large codebases:**
 
 1. **Use caching**: Enable all cache layers
-2. **Parallel processing**: Increase worker count
-3. **Analyzer selection**: Choose faster analyzers for large projects
-4. **Exclusion patterns**: Skip unnecessary files
-5. **Incremental analysis**: Analyze only changed portions
+1. **Parallel processing**: Increase worker count
+1. **Analyzer selection**: Choose faster analyzers for large projects
+1. **Exclusion patterns**: Skip unnecessary files
+1. **Incremental analysis**: Analyze only changed portions
 
 ## Error Handling
 
 ### Error Categories
 
 1. **Discovery errors**: File permission issues, path not found
-2. **Parsing errors**: Syntax errors in Python files
-3. **Analysis errors**: Analyzer backend failures, timeouts
-4. **Modification errors**: File write permissions, syntax corruption
+1. **Parsing errors**: Syntax errors in Python files
+1. **Analysis errors**: Analyzer backend failures, timeouts
+1. **Modification errors**: File write permissions, syntax corruption
 
 ### Recovery Strategies
 
 **Graceful degradation:**
+
 - Continue processing other files when one fails
 - Fall back to simpler analyzers on complex analysis failures
 - Skip problematic constructs but process others in same file
 
 **Error reporting:**
+
 - Detailed logging of all errors
 - Summary of failures at end of analysis
 - Exit codes indicating success/failure status
@@ -508,7 +519,7 @@ For a medium-sized project (1000 files, 100k LOC):
 Understanding uzpy's architecture prepares you for:
 
 1. **[Using the API](06-api-reference.md)** programmatically
-2. **[Extending uzpy](07-extending-uzpy.md)** with custom components
-3. **[Optimizing performance](08-performance-optimization.md)** for your use case
+1. **[Extending uzpy](07-extending-uzpy.md)** with custom components
+1. **[Optimizing performance](08-performance-optimization.md)** for your use case
 
 The next chapter provides comprehensive API documentation for using uzpy as a library.

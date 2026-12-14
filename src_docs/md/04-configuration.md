@@ -7,9 +7,9 @@ This chapter explains uzpy's configuration system: files, environment variables,
 uzpy applies configuration in this order:
 
 1. **Defaults** (built into uzpy)
-2. **Configuration file** (`.uzpy.env`)
-3. **Environment variables** (`UZPY_*`)
-4. **Command-line arguments** (highest priority)
+1. **Configuration file** (`.uzpy.env`)
+1. **Environment variables** (`UZPY_*`)
+1. **Command-line arguments** (highest priority)
 
 Each level overrides the previous one.
 
@@ -74,11 +74,11 @@ uzpy run --config .uzpy.dev.env
 
 ### Path Configuration
 
-| Setting | Description | Example | Default |
-|---------|-------------|---------|---------|
-| `UZPY_EDIT_PATH` | Path(s) to analyze and modify | `src/,lib/` | (required) |
-| `UZPY_REF_PATH` | Path(s) to search for usages | `.,tests/` | (required) |
-| `UZPY_EXCLUDE_PATTERNS` | Comma-separated exclusion patterns | `**/*.pyc,build/` | See below |
+| Setting                 | Description                        | Example           | Default    |
+| ----------------------- | ---------------------------------- | ----------------- | ---------- |
+| `UZPY_EDIT_PATH`        | Path(s) to analyze and modify      | `src/,lib/`       | (required) |
+| `UZPY_REF_PATH`         | Path(s) to search for usages       | `.,tests/`        | (required) |
+| `UZPY_EXCLUDE_PATTERNS` | Comma-separated exclusion patterns | `**/*.pyc,build/` | See below  |
 
 Examples:
 
@@ -137,15 +137,15 @@ UZPY_EXCLUDE_PATTERNS=**/__pycache__/**,**/generated/**,**/proto/**
 
 ### Analyzer Selection
 
-| Analyzer | Description | Best For |
-|----------|-------------|----------|
-| `modern_hybrid` | Multi-tier modern tools | General use, accuracy |
-| `hybrid` | Traditional jedi + rope | Reliability, compatibility |
-| `jedi` | Fast Jedi-only analysis | Speed, large codebases |
-| `rope` | Thorough Rope analysis | Precision, refactoring |
-| `pyright` | Type-aware analysis | Type-heavy codebases |
-| `ast_grep` | Structural pattern matching | Simple pattern finding |
-| `ruff` | Basic ruff-based analysis | Minimal dependencies |
+| Analyzer        | Description                 | Best For                   |
+| --------------- | --------------------------- | -------------------------- |
+| `modern_hybrid` | Multi-tier modern tools     | General use, accuracy      |
+| `hybrid`        | Traditional jedi + rope     | Reliability, compatibility |
+| `jedi`          | Fast Jedi-only analysis     | Speed, large codebases     |
+| `rope`          | Thorough Rope analysis      | Precision, refactoring     |
+| `pyright`       | Type-aware analysis         | Type-heavy codebases       |
+| `ast_grep`      | Structural pattern matching | Simple pattern finding     |
+| `ruff`          | Basic ruff-based analysis   | Minimal dependencies       |
 
 Set analyzer:
 
@@ -169,12 +169,12 @@ UZPY_MODERN_HYBRID_PYRIGHT_THRESHOLD=10
 UZPY_MODERN_HYBRID_SHORT_CIRCUIT=true
 ```
 
-| Setting | Description | Default |
-|---------|-------------|---------|
-| `RUFF_THRESHOLD` | Max files before skipping ruff | `100` |
-| `ASTGREP_THRESHOLD` | Max files before skipping ast-grep | `50` |
-| `PYRIGHT_THRESHOLD` | Max files before skipping pyright | `10` |
-| `SHORT_CIRCUIT` | Stop at first successful analyzer | `true` |
+| Setting             | Description                        | Default |
+| ------------------- | ---------------------------------- | ------- |
+| `RUFF_THRESHOLD`    | Max files before skipping ruff     | `100`   |
+| `ASTGREP_THRESHOLD` | Max files before skipping ast-grep | `50`    |
+| `PYRIGHT_THRESHOLD` | Max files before skipping pyright  | `10`    |
+| `SHORT_CIRCUIT`     | Stop at first successful analyzer  | `true`  |
 
 ### Hybrid Analyzer
 
@@ -463,6 +463,7 @@ uzpy config validate  # (if this command exists)
 ### Common Configuration Issues
 
 **Path resolution:**
+
 ```bash
 # Use absolute paths if relative paths cause issues
 UZPY_EDIT_PATH=/full/path/to/src/
@@ -470,6 +471,7 @@ UZPY_REF_PATH=/full/path/to/project/
 ```
 
 **Pattern conflicts:**
+
 ```bash
 # Ensure exclusion patterns don't conflict with edit paths
 UZPY_EDIT_PATH=src/
@@ -477,6 +479,7 @@ UZPY_EXCLUDE_PATTERNS=**/__pycache__/**  # Don't exclude src/
 ```
 
 **Analyzer availability:**
+
 ```bash
 # Verify analyzer dependencies are installed
 UZPY_ANALYZER_TYPE=modern_hybrid  # Requires pyright, ast-grep
@@ -525,5 +528,5 @@ UZPY_VERBOSE=true
 With uzpy configured:
 
 1. **[Understand the architecture](05-architecture-overview.md)**
-2. **[Use the API](06-api-reference.md)**
-3. **[Extend uzpy](07-extending-uzpy.md)**
+1. **[Use the API](06-api-reference.md)**
+1. **[Extend uzpy](07-extending-uzpy.md)**

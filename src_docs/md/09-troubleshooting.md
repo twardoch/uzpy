@@ -96,8 +96,8 @@ uzpy run --edit src/ --ref . --exclude "" --verbose
 **Common causes**:
 
 1. **Wrong path**: Verify edit and ref paths exist
-2. **Overly broad exclusions**: Check `UZPY_EXCLUDE_PATTERNS`
-3. **Permission issues**: Ensure read access to directories
+1. **Overly broad exclusions**: Check `UZPY_EXCLUDE_PATTERNS`
+1. **Permission issues**: Ensure read access to directories
 
 **Solutions**:
 
@@ -295,9 +295,9 @@ debug_missing_references()
 **Common causes**:
 
 1. **Import issues**: Analyzer can't resolve imports
-2. **Dynamic usage**: Code uses dynamic imports or `getattr`
-3. **Complex inheritance**: Multiple inheritance confuses analysis
-4. **Generated code**: Code generated at runtime
+1. **Dynamic usage**: Code uses dynamic imports or `getattr`
+1. **Complex inheritance**: Multiple inheritance confuses analysis
+1. **Generated code**: Code generated at runtime
 
 **Solutions**:
 
@@ -420,6 +420,7 @@ cp src/corrupted_file.py.uzpy-backup src/corrupted_file.py
 #### Issue: Docstring formatting problems
 
 **Before (problematic)**:
+
 ```python
 def my_function():
     '''Single quotes cause issues.'''
@@ -427,6 +428,7 @@ def my_function():
 ```
 
 **After uzpy**:
+
 ```python
 def my_function():
     '''Single quotes cause issues.
@@ -897,8 +899,8 @@ uzpy clean --edit src/  # Remove all "Used in:" sections
 ### Community Resources
 
 1. **GitHub Issues**: [github.com/twardoch/uzpy/issues](https://github.com/twardoch/uzpy/issues)
-2. **Documentation**: [Read the full documentation](https://twardoch.github.io/uzpy/)
-3. **Discussions**: Use GitHub Discussions for questions
+1. **Documentation**: [Read the full documentation](https://twardoch.github.io/uzpy/)
+1. **Discussions**: Use GitHub Discussions for questions
 
 ### Reporting Bugs
 
@@ -1038,9 +1040,9 @@ This comprehensive troubleshooting guide should help you diagnose and fix most i
 With this troubleshooting guide, you should be able to:
 
 1. **Diagnose common issues** quickly using the provided solutions
-2. **Debug complex problems** using systematic debugging techniques  
-3. **Recover from errors** using backup and recovery strategies
-4. **Get help** from the community when needed
-5. **Report bugs effectively** with proper information
+1. **Debug complex problems** using systematic debugging techniques
+1. **Recover from errors** using backup and recovery strategies
+1. **Get help** from the community when needed
+1. **Report bugs effectively** with proper information
 
 The uzpy documentation is now complete, covering everything from basic usage to advanced troubleshooting. Each chapter builds upon the previous ones to give you comprehensive knowledge of uzpy's capabilities and how to use them effectively.

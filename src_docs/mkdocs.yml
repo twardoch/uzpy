@@ -3,14 +3,11 @@ site_name: uzpy Documentation
 site_url: https://twardoch.github.io/uzpy/
 site_author: Adam Twardoch
 site_description: A tool to track where Python constructs are used and update docstrings
-
 repo_name: twardoch/uzpy
 repo_url: https://github.com/twardoch/uzpy
 edit_uri: edit/main/src_docs/md/
-
 # Copyright notice
 copyright: Copyright &copy; 2024 Adam Twardoch
-
 # Configuration
 theme:
   name: material
@@ -38,7 +35,6 @@ theme:
       toggle:
         icon: material/brightness-4
         name: Switch to system preference
-
   features:
     - announce.dismiss
     - content.action.edit
@@ -64,14 +60,12 @@ theme:
     - search.share
     - search.suggest
     - toc.follow
-
 # Plugins
 plugins:
   - search:
       separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
   - minify:
       minify_html: true
-
 # Customization
 extra:
   social:
@@ -79,7 +73,6 @@ extra:
       link: https://github.com/twardoch
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/uzpy/
-
 # Extensions
 markdown_extensions:
   - abbr
@@ -129,23 +122,21 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tilde
-
 # Page tree
 nav:
   - Home: index.md
   - User Guide:
-    - Getting Started: 01-getting-started.md
-    - Installation: 02-installation.md
-    - Command Line Usage: 03-command-line-usage.md
-    - Configuration: 04-configuration.md
+      - Getting Started: 01-getting-started.md
+      - Installation: 02-installation.md
+      - Command Line Usage: 03-command-line-usage.md
+      - Configuration: 04-configuration.md
   - Developer Guide:
-    - Architecture Overview: 05-architecture-overview.md
-    - API Reference: 06-api-reference.md
-    - Extending uzpy: 07-extending-uzpy.md
+      - Architecture Overview: 05-architecture-overview.md
+      - API Reference: 06-api-reference.md
+      - Extending uzpy: 07-extending-uzpy.md
   - Advanced Topics:
-    - Performance Optimization: 08-performance-optimization.md
-    - Troubleshooting: 09-troubleshooting.md
-
+      - Performance Optimization: 08-performance-optimization.md
+      - Troubleshooting: 09-troubleshooting.md
 # Build settings
 docs_dir: md
 site_dir: ../docs

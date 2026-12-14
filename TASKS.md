@@ -2,16 +2,16 @@
 
 **NOTE: This document represents an initial user-provided proposal for modernizing uzpy. The actual implementation (as of latest commit) followed a refined, agent-generated plan that incorporated many of these ideas but also adapted them based on iterative development. See `CHANGELOG.md` and `README.md` for details on implemented features.**
 
----
+______________________________________________________________________
 
 After analyzing the actual uzpy codebase, here are concrete improvements using modern libraries available as of June 2025:
 
 ## Current Performance Bottlenecks (Addressed)
 
-1.  **Sequential Processing**: Constructs analyzed one-by-one instead of parallel - **ADDRESSED** (via `ParallelAnalyzer`)
-2.  **Rope Analyzer Overhead**: Accurate but slow for large codebases - **ADDRESSED** (via alternative modern analyzers like Pyright (CLI), ast-grep, and Ruff (CLI), orchestrated by `ModernHybridAnalyzer`)
-3.  **No Caching**: Every run starts from scratch - **ADDRESSED** (via `CachedParser` and `CachedAnalyzer` using `diskcache`)
-4.  **Limited Error Recovery**: Some analyzers fail hard instead of graceful degradation - **IMPROVED** (individual analyzers and pipeline have better error handling, though continuous improvement is ongoing)
+1. **Sequential Processing**: Constructs analyzed one-by-one instead of parallel - **ADDRESSED** (via `ParallelAnalyzer`)
+1. **Rope Analyzer Overhead**: Accurate but slow for large codebases - **ADDRESSED** (via alternative modern analyzers like Pyright (CLI), ast-grep, and Ruff (CLI), orchestrated by `ModernHybridAnalyzer`)
+1. **No Caching**: Every run starts from scratch - **ADDRESSED** (via `CachedParser` and `CachedAnalyzer` using `diskcache`)
+1. **Limited Error Recovery**: Some analyzers fail hard instead of graceful degradation - **IMPROVED** (individual analyzers and pipeline have better error handling, though continuous improvement is ongoing)
 
 ## Phase 1: Performance Foundation (Implemented)
 
@@ -31,6 +31,7 @@ dependencies = [
 ### Parallel Analysis Pipeline (Implemented as `ParallelAnalyzer`)
 
 Replace the sequential construct analysis:
+
 ```python
 # Current (sequential):
 # for construct in constructs:
@@ -48,6 +49,7 @@ Replace the sequential construct analysis:
 ```
 
 ### Caching Layer (Implemented as `CachedParser` and `CachedAnalyzer`)
+
 ```python
 # import diskcache
 
@@ -74,6 +76,7 @@ Replace the sequential construct analysis:
 ## Phase 2: Analysis Modernization (Implemented with variations)
 
 ### Ruff Integration for Fast Basic Analysis (Implemented as `RuffAnalyzer` using CLI)
+
 ```python
 # import subprocess
 # import json
@@ -90,6 +93,7 @@ Replace the sequential construct analysis:
 ```
 
 ### Pyright Integration (Replace Rope) (Implemented as `PyrightAnalyzer` using CLI)
+
 ```python
 # class PyrightAnalyzer: # Implemented
 #     def __init__(self, project_root: Path):
@@ -108,9 +112,11 @@ Replace the sequential construct analysis:
 #         # Parse Pyright's JSON output for references
 #         return self._parse_pyright_output(result.stdout)
 ```
+
 **(Note: Actual Pyright CLI usage for reference finding is limited; current implementation reflects this.)**
 
 ### ast-grep for Structural Searches (Implemented as `AstGrepAnalyzer` using `ast-grep-py`)
+
 ```python
 # class AstGrepAnalyzer: # Implemented
 #     def find_usage_patterns(self, construct_name: str, search_paths: list[Path]) -> list[Reference]:
@@ -133,6 +139,7 @@ Replace the sequential construct analysis:
 ## Phase 3: Modern CLI & Configuration (Implemented as `cli_modern.py`)
 
 ### Replace Fire with Typer + Rich + Pydantic (Done)
+
 ```python
 # from typer import Typer
 # from rich.console import Console
@@ -168,6 +175,7 @@ Replace the sequential construct analysis:
 ```
 
 ### Watch Mode with File Monitoring (Implemented using `watchdog` in `cli_modern.py` and `watcher.py`)
+
 ```python
 # from watchdog.observers import Observer
 # from watchdog.events import FileSystemEventHandler
@@ -192,12 +200,14 @@ Replace the sequential construct analysis:
 ## Phase 4: Advanced Features (Not Implemented in this iteration)
 
 ### SQLite/DuckDB for Analytics (Not Implemented)
+
 ```python
 # import duckdb
 # ...
 ```
 
 ### Language Server Protocol Integration (Not Implemented)
+
 ```python
 # Add LSP support for editor integration
 # dependencies.append("pygls>=1.3.0") # Not added yet
@@ -205,6 +215,7 @@ Replace the sequential construct analysis:
 ```
 
 ## Dependency Updates (Partially Implemented)
+
 ```toml
 # Modern dependencies for June 2025
 # [project.dependencies]
@@ -234,6 +245,7 @@ Replace the sequential construct analysis:
 # pygls = ">=1.3.0"
 # ray = ">=2.9.0"
 ```
+
 **(See `pyproject.toml` for actual dependencies added.)**
 
 ## Performance Expectations (Achieved to some extent, formal benchmarks pending)

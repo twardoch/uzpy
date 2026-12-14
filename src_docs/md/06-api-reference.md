@@ -31,6 +31,7 @@ for construct, references in usage_results.items():
 Main entry point for programmatic usage.
 
 **Signature:**
+
 ```python
 def run_analysis_and_modification(
     edit_path: Path | list[Path],
@@ -48,22 +49,24 @@ def run_analysis_and_modification(
 
 **Parameters:**
 
-| Parameter | Type | Description | Default |
-|-----------|------|-------------|---------|
-| `edit_path` | `Path \| list[Path]` | Files/directories to modify | Required |
-| `ref_path` | `Path \| list[Path]` | Paths to search for references | Required |
-| `exclude_patterns` | `list[str] \| None` | Gitignore-style exclusion patterns | `None` |
-| `analyzer_type` | `str` | Analyzer to use | `"modern_hybrid"` |
-| `use_cache` | `bool` | Enable caching | `True` |
-| `parallel` | `bool` | Enable parallel processing | `False` |
-| `safe_mode` | `bool` | Use safe modifier | `False` |
-| `dry_run` | `bool` | Don't modify files | `False` |
-| `timeout` | `int` | Analysis timeout per construct (seconds) | `30` |
+| Parameter          | Type                 | Description                              | Default           |
+| ------------------ | -------------------- | ---------------------------------------- | ----------------- |
+| `edit_path`        | `Path \| list[Path]` | Files/directories to modify              | Required          |
+| `ref_path`         | `Path \| list[Path]` | Paths to search for references           | Required          |
+| `exclude_patterns` | `list[str] \| None`  | Gitignore-style exclusion patterns       | `None`            |
+| `analyzer_type`    | `str`                | Analyzer to use                          | `"modern_hybrid"` |
+| `use_cache`        | `bool`               | Enable caching                           | `True`            |
+| `parallel`         | `bool`               | Enable parallel processing               | `False`           |
+| `safe_mode`        | `bool`               | Use safe modifier                        | `False`           |
+| `dry_run`          | `bool`               | Don't modify files                       | `False`           |
+| `timeout`          | `int`                | Analysis timeout per construct (seconds) | `30`              |
 
 **Returns:**
+
 - `dict[Construct, list[Reference]]`: Constructs mapped to their references
 
 **Example:**
+
 ```python
 from pathlib import Path
 from uzpy.pipeline import run_analysis_and_modification
@@ -108,6 +111,7 @@ class Construct:
 ```
 
 **Example:**
+
 ```python
 from uzpy.types import Construct
 from pathlib import Path
@@ -142,6 +146,7 @@ class Reference:
 ```
 
 **Example:**
+
 ```python
 from uzpy.types import Reference
 from pathlib import Path
@@ -184,6 +189,7 @@ print(f"Found {len(ref_files)} files to search")
 #### `FileDiscovery`
 
 **Constructor:**
+
 ```python
 def __init__(
     self,
@@ -195,12 +201,14 @@ def __init__(
 **Methods:**
 
 **`discover_python_files`**
+
 ```python
 def discover_python_files(self, paths: list[Path]) -> list[Path]:
     """Discover Python files in given paths."""
 ```
 
 **`is_python_file`**
+
 ```python
 def is_python_file(self, file_path: Path) -> bool:
     """Check if file is a Python file."""
@@ -232,19 +240,22 @@ for construct in constructs:
 #### `TreeSitterParser`
 
 **Constructor:**
-```python  
+
+```python
 def __init__(self, language: str = "python")
 ```
 
 **Methods:**
 
 **`parse_file`**
+
 ```python
 def parse_file(self, file_path: Path) -> list[Construct]:
     """Parse file and extract constructs."""
 ```
 
 **`parse_content`**
+
 ```python
 def parse_content(self, content: str, file_path: Path) -> list[Construct]:
     """Parse content string and extract constructs."""
@@ -255,6 +266,7 @@ def parse_content(self, content: str, file_path: Path) -> list[Construct]:
 Wraps any parser with caching capability.
 
 **Constructor:**
+
 ```python
 def __init__(
     self,
@@ -312,6 +324,7 @@ class BaseAnalyzer(ABC):
 #### Specific Analyzers
 
 **`ModernHybridAnalyzer`** (recommended)
+
 ```python
 def __init__(
     self,
@@ -323,6 +336,7 @@ def __init__(
 ```
 
 **`HybridAnalyzer`**
+
 ```python
 def __init__(
     self,
@@ -333,6 +347,7 @@ def __init__(
 ```
 
 **`JediAnalyzer`**
+
 ```python
 def __init__(
     self,
@@ -342,6 +357,7 @@ def __init__(
 ```
 
 **`RopeAnalyzer`**
+
 ```python
 def __init__(
     self,
@@ -382,6 +398,7 @@ print(f"Update {'successful' if success else 'failed'}")
 #### `LibCSTModifier`
 
 **Constructor:**
+
 ```python
 def __init__(
     self,
@@ -394,6 +411,7 @@ def __init__(
 **Methods:**
 
 **`update_docstring`**
+
 ```python
 def update_docstring(
     self,
@@ -406,6 +424,7 @@ def update_docstring(
 ```
 
 **`clean_docstring`**
+
 ```python
 def clean_docstring(
     self,
@@ -421,6 +440,7 @@ def clean_docstring(
 Wraps any modifier with additional safety checks.
 
 **Constructor:**
+
 ```python
 def __init__(
     self,
@@ -467,6 +487,7 @@ results = run_analysis_and_modification(
 Pydantic-based settings class.
 
 **Key Fields:**
+
 ```python
 class UzpySettings(BaseSettings):
     edit_path: list[Path]
@@ -755,7 +776,7 @@ stats = timed_analysis(Path("src/"), Path("."))
 With the API reference in hand, you can:
 
 1. **[Extend uzpy](07-extending-uzpy.md)** with custom components
-2. **[Optimize performance](08-performance-optimization.md)** for your specific use case
-3. **[Troubleshoot issues](09-troubleshooting.md)** when things go wrong
+1. **[Optimize performance](08-performance-optimization.md)** for your specific use case
+1. **[Troubleshoot issues](09-troubleshooting.md)** when things go wrong
 
 The next chapter covers creating custom analyzers, modifiers, and other extensions.

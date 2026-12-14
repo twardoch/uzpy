@@ -1,7 +1,7 @@
 # uzpy Technical Specification
 
-**Version**: 0.1.0  
-**Status**: Beta – Functional Implementation  
+**Version**: 0.1.0\
+**Status**: Beta – Functional Implementation\
 **Last Updated**: January 2025
 
 ## 1. Overview
@@ -13,17 +13,17 @@ uzpy is a Python static analysis tool that tracks cross-file usage of functions,
 ### 2.1. Functional Requirements
 
 1. **Code Discovery** – Find Python files respecting `.gitignore` and custom exclusions.
-2. **Construct Extraction** – Parse code to identify functions, classes, methods, and modules along with their docstrings.
-3. **Usage Analysis** – Locate where each construct is used across the project using hybrid Rope+Jedi analysis.
-4. **Docstring Modification** – Add or update "Used in:" sections in docstrings without altering formatting.
-5. **Error Recovery** – Gracefully handle syntax errors, import issues, and analysis failures.
+1. **Construct Extraction** – Parse code to identify functions, classes, methods, and modules along with their docstrings.
+1. **Usage Analysis** – Locate where each construct is used across the project using hybrid Rope+Jedi analysis.
+1. **Docstring Modification** – Add or update "Used in:" sections in docstrings without altering formatting.
+1. **Error Recovery** – Gracefully handle syntax errors, import issues, and analysis failures.
 
 ### 2.2. Non-Functional Requirements
 
 1. **Safety** – Never lose data during modifications; preserve all existing formatting.
-2. **Compatibility** – Works on Python 3.10+ projects.
-3. **Reliability** – Continue operation even when individual components fail.
-4. **Maintainability** – Modular structure with clear separation between discovery, parsing, analysis, and modification.
+1. **Compatibility** – Works on Python 3.10+ projects.
+1. **Reliability** – Continue operation even when individual components fail.
+1. **Maintainability** – Modular structure with clear separation between discovery, parsing, analysis, and modification.
 
 ## 3. Architecture
 
@@ -40,6 +40,7 @@ uzpy is a Python static analysis tool that tracks cross-file usage of functions,
 ### 3.2. Component Implementation
 
 #### 3.2.1. CLI Interface (`cli.py`)
+
 - **Technology**: Python Fire
 - **Commands**:
   - `run` – Analyze and update docstrings.
@@ -47,17 +48,20 @@ uzpy is a Python static analysis tool that tracks cross-file usage of functions,
   - `test` – Dry-run mode.
 
 #### 3.2.2. File Discovery (`discovery.py`)
+
 - **Technology**: `pathlib` + `pathspec`
 - Scans directories respecting `.gitignore` and additional exclusion patterns.
 - Reports file statistics.
 
 #### 3.2.3. Tree-sitter Parser (`parser/tree_sitter_parser.py`)
+
 - **Technology**: tree-sitter + tree-sitter-python
 - Fast AST parsing with error recovery.
 - Identifies constructs and extracts current docstrings.
 - Tracks fully qualified names and line numbers.
 
 #### 3.2.4. Hybrid Analyzer (`analyzer/hybrid_analyzer.py`)
+
 - **Technology**: Rope + Jedi
 - **Components**:
   - `rope_analyzer.py` – Detailed cross-file analysis.
@@ -66,6 +70,7 @@ uzpy is a Python static analysis tool that tracks cross-file usage of functions,
 - Supports multiple fallback strategies based on project size and complexity.
 
 #### 3.2.5. LibCST Modifier (`modifier/libcst_modifier.py`)
+
 - **Technology**: LibCST
 - Safely modifies docstrings while preserving all formatting.
 - Manages creation and merging of "Used in:" sections.
@@ -140,23 +145,23 @@ python -m uzpy [COMMAND] [OPTIONS]
 
 ### 5.2. Commands
 
-| Command | Description |
-|---------|-------------|
-| `run` | Analyze and update docstrings (default). |
-| `clean` | Remove all "Used in:" sections. |
-| `test` | Run in dry-run mode. |
+| Command | Description                              |
+| ------- | ---------------------------------------- |
+| `run`   | Analyze and update docstrings (default). |
+| `clean` | Remove all "Used in:" sections.          |
+| `test`  | Run in dry-run mode.                     |
 
 ### 5.3. Constructor Options
 
-| Option | Type | Description | Default |
-|--------|------|-------------|---------|
-| `edit` | str/Path | Path to analyze and modify | current directory |
-| `ref` | str/Path | Reference path for usage search | same as edit |
-| `verbose` | bool | Enable detailed logging | False |
-| `exclude_patterns` | str/list | Exclude patterns (comma-separated) | None |
-| `methods_include` | bool | Include method definitions | True |
-| `classes_include` | bool | Include class definitions | True |
-| `functions_include` | bool | Include function definitions | True |
+| Option              | Type     | Description                        | Default           |
+| ------------------- | -------- | ---------------------------------- | ----------------- |
+| `edit`              | str/Path | Path to analyze and modify         | current directory |
+| `ref`               | str/Path | Reference path for usage search    | same as edit      |
+| `verbose`           | bool     | Enable detailed logging            | False             |
+| `exclude_patterns`  | str/list | Exclude patterns (comma-separated) | None              |
+| `methods_include`   | bool     | Include method definitions         | True              |
+| `classes_include`   | bool     | Include class definitions          | True              |
+| `functions_include` | bool     | Include function definitions       | True              |
 
 ### 5.4. Usage Examples
 
@@ -196,21 +201,22 @@ python -m uzpy clean --edit src/
 Graceful degradation is applied at multiple levels:
 
 1. **Parse Errors** – Partial AST parsing continues after syntax errors.
-2. **Analyzer Failures** – Falls back from Rope to Jedi or text search.
-3. **Modification Errors** – Logs failures but keeps processing other files.
-4. **File Access Errors** – Skips problematic files and warns the user.
+1. **Analyzer Failures** – Falls back from Rope to Jedi or text search.
+1. **Modification Errors** – Logs failures but keeps processing other files.
+1. **File Access Errors** – Skips problematic files and warns the user.
 
 ### 7.2. Analysis Strategies
 
 The hybrid analyzer chooses its approach based on scale:
 
-- **full_hybrid** – For small projects (<50 constructs): combines Rope and Jedi.
+- **full_hybrid** – For small projects (\<50 constructs): combines Rope and Jedi.
 - **jedi_primary** – Default for medium projects: fast first pass with smart verification.
 - **rope_only** – Used when Jedi fails.
 
 ### 7.3. Docstring Update Behavior
 
 Automatically:
+
 - Preserves formatting and indentation.
 - Merges old and new "Used in:" entries.
 - Skips self-references.
@@ -220,6 +226,7 @@ Automatically:
 ## 8. Testing
 
 Includes:
+
 - **Unit Tests** – Per-component functionality.
 - **Integration Tests** – End-to-end pipeline runs.
 - **Discovery Tests** – File scanning under various ignore rules.
@@ -229,19 +236,20 @@ Includes:
 ## 9. Limitations
 
 1. No config file support (e.g., `.uzpy.toml`).
-2. CLI lacks advanced output features like tables or progress bars.
-3. No performance benchmarks yet.
-4. Edge cases may still cause crashes.
-5. No watch mode or real-time monitoring.
+1. CLI lacks advanced output features like tables or progress bars.
+1. No performance benchmarks yet.
+1. Edge cases may still cause crashes.
+1. No watch mode or real-time monitoring.
 
 ## 10. Future Enhancements
 
 Planned:
-1. **Enhanced CLI** – Use Rich for better terminal UX.
-2. **Configuration Files** – Allow settings via `.uzpy.toml`.
-3. **Performance Optimization** – Measure and improve speed for large codebases.
-4. **Advanced Features** – Watch mode, plugin system, multi-language support.
 
----
+1. **Enhanced CLI** – Use Rich for better terminal UX.
+1. **Configuration Files** – Allow settings via `.uzpy.toml`.
+1. **Performance Optimization** – Measure and improve speed for large codebases.
+1. **Advanced Features** – Watch mode, plugin system, multi-language support.
+
+______________________________________________________________________
 
 This spec matches the actual implementation as of January 2025. Everything listed here works, or it doesn’t make the cut.

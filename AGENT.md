@@ -15,7 +15,7 @@
 - Reduce cognitive load, beautify code
 - Modularize repeated logic into concise, single-purpose functions
 - Favor flat over nested structures
-- Consistently keep, document, update and consult the holistic overview mental image of the codebase. 
+- Consistently keep, document, update and consult the holistic overview mental image of the codebase.
 
 ## Keep track of paths
 
@@ -42,12 +42,12 @@ In each source file, maintain the up-to-date `this_file` record that shows the p
 # this_file: PATH_TO_CURRENT_FILE
 ```
 
-Work in rounds: 
+Work in rounds:
 
-- Create `TASKS.md` as a detailed flat plan with `[ ]` items. 
-- Identify the most important TODO items, and create `TODO.md` with `[ ]` items. 
-- Implement the changes. 
-- Update `TASKS.md` and `TODO.md` as you go. 
+- Create `TASKS.md` as a detailed flat plan with `[ ]` items.
+- Identify the most important TODO items, and create `TODO.md` with `[ ]` items.
+- Implement the changes.
+- Update `TASKS.md` and `TODO.md` as you go.
 - After each round of changes, update `CHANGELOG.md` with the changes.
 - Update `README.md` to reflect the changes.
 

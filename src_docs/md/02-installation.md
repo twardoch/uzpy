@@ -83,6 +83,7 @@ uv pip install uzpy[dev]
 ```
 
 Includes:
+
 - `pre-commit` - Git hooks
 - `ruff` - Linter and formatter
 - `mypy` - Type checking
@@ -96,6 +97,7 @@ uv pip install uzpy[test]
 ```
 
 Includes:
+
 - `pytest` - Testing framework
 - `pytest-cov` - Coverage reports
 - `pytest-xdist` - Parallel execution
@@ -109,6 +111,7 @@ uv pip install uzpy[docs]
 ```
 
 Includes:
+
 - `sphinx` - Documentation generator
 - `sphinx-rtd-theme` - Theme
 - `sphinx-autodoc-typehints` - Type hint docs
@@ -335,21 +338,21 @@ export UZPY_LOG_LEVEL="INFO"
 ### VS Code
 
 1. Open Command Palette (`Ctrl+Shift+P`)
-2. Select "Python: Select Interpreter"
-3. Choose your uzpy environment
+1. Select "Python: Select Interpreter"
+1. Choose your uzpy environment
 
 ### PyCharm
 
 1. Settings → Project → Python Interpreter
-2. Add interpreter from uzpy environment
-3. Confirm uzpy appears in package list
+1. Add interpreter from uzpy environment
+1. Confirm uzpy appears in package list
 
 ## Next Steps
 
 With uzpy installed:
 
 1. **[Learn the command-line interface](03-command-line-usage.md)**
-2. **[Configure uzpy for your project](04-configuration.md)**
-3. **[Understand the architecture](05-architecture-overview.md)**
+1. **[Configure uzpy for your project](04-configuration.md)**
+1. **[Understand the architecture](05-architecture-overview.md)**
 
 Next chapter covers CLI usage in detail.
